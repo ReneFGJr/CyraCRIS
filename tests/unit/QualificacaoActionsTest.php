@@ -59,6 +59,41 @@ final class QualificacaoActionsTest extends CIUnitTestCase
         $this->assertStringContainsString('name="situacao"', $html);
     }
 
+    public function testLicenseEditOffers180DaysForQualificationAndDefense(): void
+    {
+        $authWasLoggedIn = session()->get('auth_logged_in');
+        session()->set('auth_logged_in', true);
+
+        try {
+            $html = view('components/aluno_solicitacoes', [
+                'solicitacoes' => [[
+                    'id' => 42,
+                    'orientacao_id' => 130,
+                    'tipo' => 'Solicitação',
+                    'evento' => 'Licença saúde',
+                    'created_at' => '2026-01-01 10:00:00',
+                    'dados_novos' => json_encode([
+                        'licenca_tipo' => 'saude',
+                        'data_inicio' => '2026-01-01',
+                        'data_fim' => '2026-01-02',
+                        'dias_qualificacao' => 180,
+                        'dias_defesa' => 180,
+                    ]),
+                ]],
+                'query' => '',
+            ], ['saveData' => false]);
+
+            $this->assertMatchesRegularExpression('/id="edit-dias-qualificacao-42".*?<option value="180" selected>180<\/option>/s', $html);
+            $this->assertMatchesRegularExpression('/id="edit-dias-defesa-42".*?<option value="180" selected>180<\/option>/s', $html);
+        } finally {
+            if ($authWasLoggedIn === null) {
+                session()->remove('auth_logged_in');
+            } else {
+                session()->set('auth_logged_in', $authWasLoggedIn);
+            }
+        }
+    }
+
     public function testSaveRequiresAuthentication(): void
     {
         session()->remove('auth_logged_in');

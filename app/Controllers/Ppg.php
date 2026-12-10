@@ -553,9 +553,20 @@ class Ppg extends BaseController
 
         $agendamentos = [];
         $hoje = date('Y-m-d');
-        $orientacoesAgendadas = $db->table('tmp_orientacoes')
+        $nomesOrientadoresPrograma = array_values(array_unique(array_filter(
+            array_map(static fn (array $vinculo): string => trim((string) $vinculo['nome']), $vinculos),
+            static fn (string $nome): bool => $nome !== ''
+        )));
+        // Imported student records may not have programa_id; associate those by their linked advisor.
+        $consultaAgendamentos = $db->table('tmp_orientacoes')
             ->select('id, nome, modalidade, orientador, data_qualificacao, hora_qualificacao, titulo_qualificacao, local_qualificacao, data_defesa, hora_defesa, titulo_defesa, local_defesa')
-            ->where('programa_id', $id)
+            ->groupStart()
+                ->where('programa_id', $id);
+        if ($nomesOrientadoresPrograma !== []) {
+            $consultaAgendamentos->orWhereIn('orientador', $nomesOrientadoresPrograma);
+        }
+        $orientacoesAgendadas = $consultaAgendamentos
+            ->groupEnd()
             ->groupStart()
                 ->where('data_qualificacao >=', $hoje)
                 ->orWhere('data_defesa >=', $hoje)

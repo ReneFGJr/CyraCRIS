@@ -71,7 +71,7 @@ $historicoPublico = $historicoPublico ?? false;
                                             <div class="col-md-3">
                                                 <label class="form-label" for="edit-dias-qualificacao-<?= (int) $solicitacao['id'] ?>">Dias à qualificação</label>
                                                 <select class="form-select form-select-sm w-auto" id="edit-dias-qualificacao-<?= (int) $solicitacao['id'] ?>" name="dias_qualificacao" required>
-                                                    <?php foreach ([0, 30, 60, 90, 120] as $dias) : ?>
+                                                    <?php foreach ([0, 30, 60, 90, 120, 180] as $dias) : ?>
                                                         <option value="<?= $dias ?>" <?= (int) ($dados['dias_qualificacao'] ?? 0) === $dias ? 'selected' : '' ?>><?= $dias ?></option>
                                                     <?php endforeach; ?>
                                                 </select>
@@ -79,7 +79,7 @@ $historicoPublico = $historicoPublico ?? false;
                                             <div class="col-md-3">
                                                 <label class="form-label" for="edit-dias-defesa-<?= (int) $solicitacao['id'] ?>">Dias à defesa</label>
                                                 <select class="form-select form-select-sm w-auto" id="edit-dias-defesa-<?= (int) $solicitacao['id'] ?>" name="dias_defesa" required>
-                                                    <?php foreach ([0, 30, 60, 90, 120] as $dias) : ?>
+                                                    <?php foreach ([0, 30, 60, 90, 120, 180] as $dias) : ?>
                                                         <option value="<?= $dias ?>" <?= (int) ($dados['dias_defesa'] ?? 0) === $dias ? 'selected' : '' ?>><?= $dias ?></option>
                                                     <?php endforeach; ?>
                                                 </select>
