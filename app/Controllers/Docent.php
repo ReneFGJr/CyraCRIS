@@ -293,6 +293,14 @@ class Docent extends BaseController
                 ? $arquivoDestino
                 : (is_file($arquivoSemExtensao) ? $arquivoSemExtensao : null);
 
+            if ($arquivoFonte !== null) {
+                $dataArquivo = filemtime($arquivoFonte);
+
+                if ($dataArquivo === false || $dataArquivo < time() - (30 * 24 * 60 * 60)) {
+                    $arquivoFonte = null;
+                }
+            }
+
             if ($arquivoFonte === null) {
                 $token = trim((string) env('lattes.apiToken'));
 
